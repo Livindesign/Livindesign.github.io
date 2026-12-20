@@ -13,8 +13,8 @@ interface CinemaManifestoProps {
 }
 
 /**
- * 宽银幕展开宣言 + 速度感应巨幅轮廓字带：
- * 滚动时画框从 scale(0.9) 平滑张开，文字逐群组刷亮，底部轮廓字带随滚动双向滑行。
+ * 宽银幕展开宣言 + 滚动联动轮廓字带（纯 GPU transform / opacity，零重绘）：
+ * 去除 borderRadius 逐帧重绘，将短语合并为精简分块刷亮，保持 120fps 丝滑。
  */
 export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps) {
   const wrapRef = useRef<HTMLElement>(null)
@@ -24,15 +24,21 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
 
   const text = lang === 'zh' ? profile.manifesto.zh : profile.manifesto.en
 
+  // 按标点或 5~6 字短语切分，保持刷亮层次同时大幅减少动画节点数
   const tokens = useMemo(() => {
     if (lang === 'en') {
-      return text.split(' ').map((w, i, arr) => (i < arr.length - 1 ? `${w} ` : w))
+      const words = text.split(' ')
+      const chunks: string[] = []
+      for (let i = 0; i < words.length; i += 2) {
+        chunks.push(words.slice(i, i + 2).join(' ') + (i + 2 < words.length ? ' ' : ''))
+      }
+      return chunks
     }
     const out: string[] = []
     let buf = ''
     for (const ch of text) {
       buf += ch
-      if (buf.length >= 2 || /[，。、：；！？\s]/.test(ch)) {
+      if (buf.length >= 5 || /[，。、：；！？]/.test(ch)) {
         out.push(buf)
         buf = ''
       }
@@ -48,15 +54,15 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
       if (frameRef.current) {
         gsap.fromTo(
           frameRef.current,
-          { scale: 0.92, borderRadius: '36px' },
+          { scale: 0.94, y: 24 },
           {
             scale: 1,
-            borderRadius: '20px',
+            y: 0,
             ease: 'none',
             scrollTrigger: {
               trigger: frameRef.current,
-              start: 'top 88%',
-              end: 'top 25%',
+              start: 'top 90%',
+              end: 'top 30%',
               scrub: true,
             },
           }
@@ -66,29 +72,29 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
       const spans = gsap.utils.toArray<HTMLElement>('.cinema-token')
       gsap.fromTo(
         spans,
-        { opacity: 0.14 },
+        { opacity: 0.16 },
         {
           opacity: 1,
-          stagger: 0.04,
+          stagger: 0.06,
           ease: 'none',
           scrollTrigger: {
             trigger: wrapRef.current,
-            start: 'top 72%',
+            start: 'top 74%',
             end: 'bottom 58%',
-            scrub: 0.6,
+            scrub: true,
           },
         }
       )
 
       if (marqueeRef.current) {
         gsap.to(marqueeRef.current, {
-          xPercent: -24,
+          xPercent: -22,
           ease: 'none',
           scrollTrigger: {
             trigger: wrapRef.current,
             start: 'top bottom',
             end: 'bottom top',
-            scrub: 0.8,
+            scrub: true,
           },
         })
       }
@@ -102,7 +108,7 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12">
         <div
           ref={frameRef}
-          className="gallery-shadow overflow-hidden border border-[#0A0C10]/8 bg-white p-7 sm:p-12 lg:p-16 will-change-transform"
+          className="gallery-shadow overflow-hidden rounded-[24px] border border-[#0A0C10]/8 bg-white p-7 sm:p-12 lg:p-16 will-change-transform"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-3">
@@ -130,7 +136,6 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
                 ))}
               </p>
 
-              {/* 4 项发丝线高对比战绩带 */}
               <div className="mt-12 grid grid-cols-2 gap-6 border-t border-[#0A0C10]/10 pt-8 lg:grid-cols-4">
                 {metrics.map((m) => (
                   <div key={m.id}>
@@ -152,7 +157,6 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
         </div>
       </div>
 
-      {/* 全站唯一的巨幅滚动联动轮廓字带 */}
       <div className="mt-20 overflow-hidden border-y border-[#0A0C10]/8 bg-[#F8F9FB] py-6 select-none sm:mt-28">
         <div
           ref={marqueeRef}

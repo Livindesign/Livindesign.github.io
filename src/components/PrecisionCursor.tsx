@@ -22,16 +22,28 @@ export function PrecisionCursor() {
     if (!mq.matches) return
     setEnabled(true)
 
+    let lastLabel = ''
+    let isShown = false
     const onMove = (e: MouseEvent) => {
       mouseX.set(e.clientX)
       mouseY.set(e.clientY)
-      if (!visible) setVisible(true)
+      if (!isShown) {
+        isShown = true
+        setVisible(true)
+      }
       const target = e.target as HTMLElement | null
       const labelled = target?.closest<HTMLElement>('[data-cursor-label]')
-      setCursorLabel(labelled?.dataset.cursorLabel || '')
+      const nextLabel = labelled?.dataset.cursorLabel || ''
+      if (nextLabel !== lastLabel) {
+        lastLabel = nextLabel
+        setCursorLabel(nextLabel)
+      }
     }
 
-    const onLeave = () => setVisible(false)
+    const onLeave = () => {
+      isShown = false
+      setVisible(false)
+    }
 
     window.addEventListener('mousemove', onMove, { passive: true })
     document.addEventListener('mouseleave', onLeave)

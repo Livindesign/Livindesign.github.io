@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { defaultPortfolio } from './data/defaultPortfolio'
@@ -25,6 +24,7 @@ import { AdminGateModal } from './components/AdminGateModal'
 import { StudioDrawer } from './components/StudioDrawer'
 
 gsap.registerPlugin(ScrollTrigger)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export function App() {
   const [lang, setLang] = useState<Lang>('zh')
@@ -42,30 +42,13 @@ export function App() {
     })
   }, [])
 
-  // Lenis 惯性平滑滚动与 GSAP ScrollTrigger 同步
+  // 数据或语言变化时刷新 ScrollTrigger 几何位置，保持原生 120Hz 硬件级丝滑滚动
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReduced) return
-
-    const lenis = new Lenis({
-      duration: 1.18,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh()
     })
-
-    lenis.on('scroll', ScrollTrigger.update)
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000)
-    }
-    gsap.ticker.add(tick)
-    gsap.ticker.lagSmoothing(0)
-
-    return () => {
-      gsap.ticker.remove(tick)
-      lenis.destroy()
-    }
-  }, [])
+    return () => window.cancelAnimationFrame(id)
+  }, [lang, data.projects.length, data.experiences.length])
 
   const triggerAdminEntry = useCallback(() => {
     if (isAdminUnlocked()) {
