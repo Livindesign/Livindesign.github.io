@@ -111,6 +111,77 @@ export function CapabilityAccordion({ capabilities, lang }: CapabilityAccordionP
             )
           })}
         </div>
+
+        {/* 跨业务多模态广度 + 6 步团队交付治理条 */}
+        <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div className="rounded-2xl border border-[#0A0C10]/8 bg-white px-6 py-5 lg:col-span-7">
+            <div className="font-mono text-[11px] font-medium text-[#0047FF]">
+              {lang === 'zh'
+                ? '已验证多模态与 10+ 业务落地场景'
+                : 'VERIFIED MULTIMODAL & CROSS-DOMAIN COVERAGE'}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {(lang === 'zh'
+                ? [
+                    'AI 生图与画布',
+                    '数字人招聘',
+                    '音频处理',
+                    'VR 场景',
+                    'AI 短剧视频',
+                    '招聘业务',
+                    '二手车交易',
+                    '本地生活 / 家服',
+                    'SEO 投放素材',
+                    '一线销售赋能',
+                    '直播与金融',
+                  ]
+                : [
+                    'AI Image & Canvas',
+                    'Digital Human',
+                    'Audio Processing',
+                    'VR Tools',
+                    'AI Short-Drama',
+                    'Recruitment',
+                    'Automotive',
+                    'Local Services',
+                    'SEO Ad Synthesis',
+                    'Sales Enablement',
+                    'Live & Fintech',
+                  ]
+              ).map((domain) => (
+                <span
+                  key={domain}
+                  className="rounded-lg bg-[#F8F9FB] px-2.5 py-1 text-xs text-[#2B313E] ring-1 ring-[#0A0C10]/6"
+                >
+                  {domain}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#0A0C10]/8 bg-white px-6 py-5 lg:col-span-5">
+            <div className="font-mono text-[11px] font-medium text-[#0047FF]">
+              {lang === 'zh'
+                ? '15 人团队 6 步交付治理飞轮'
+                : '6-STEP DESIGN & DELIVERY GOVERNANCE'}
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs font-medium text-[#0A0C10]">
+              {(lang === 'zh'
+                ? ['早会同步', '版本计划', '需求/用例评审', '设计自查', '集成体验走查', '设计讲评']
+                : ['Standups', 'Release Plan', 'Spec/QA Review', 'Self-Checklist', 'UX Walkthrough', 'Critique']
+              ).map((step, i, arr) => (
+                <span key={step} className="inline-flex items-center gap-2">
+                  <span className="rounded-lg bg-[#F8F9FB] px-2.5 py-1 ring-1 ring-[#0A0C10]/6">
+                    {step}
+                  </span>
+                  {i < arr.length - 1 && (
+                    <span className="font-mono text-[10px] text-[#0A0C10]/30">/</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

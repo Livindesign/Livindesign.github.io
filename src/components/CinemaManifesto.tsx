@@ -152,6 +152,36 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
                   </div>
                 ))}
               </div>
+
+              {/* 稀缺复合履历背书坐标条 */}
+              <div className="mt-8 grid grid-cols-2 gap-3 border-t border-[#0A0C10]/8 pt-6 lg:grid-cols-4">
+                {[
+                  {
+                    k: lang === 'zh' ? '组织执行底色' : 'Execution Rigor',
+                    v: lang === 'zh' ? '军校指挥本科' : 'Military Command B.Eng',
+                  },
+                  {
+                    k: lang === 'zh' ? '大厂深度沉淀' : 'Enterprise Scale',
+                    v: lang === 'zh' ? '58 集团 9 年 · 突破奖' : '58 Group 9Y · Award',
+                  },
+                  {
+                    k: lang === 'zh' ? '信息管理视野' : 'Academic Anchor',
+                    v: lang === 'zh' ? '港理工硕士 · QS #50' : 'PolyU MSc · QS #50',
+                  },
+                  {
+                    k: lang === 'zh' ? '前沿 0→1 实战' : 'Frontier AI Venture',
+                    v: lang === 'zh' ? '无限画布与 SKILL 共创' : 'Canvas & SKILL Studio',
+                  },
+                ].map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-xl bg-[#F8F9FB] px-3.5 py-2.5 ring-1 ring-[#0A0C10]/6"
+                  >
+                    <div className="font-mono text-[10.5px] text-[#5A606E]">{item.k}</div>
+                    <div className="mt-0.5 text-xs font-semibold text-[#0A0C10]">{item.v}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -163,12 +193,12 @@ export function CinemaManifesto({ profile, metrics, lang }: CinemaManifestoProps
           className="flex w-max items-center gap-12 whitespace-nowrap font-display text-5xl font-semibold tracking-[-0.04em] will-change-transform sm:text-7xl"
         >
           {[
-            'AI CREATIVE WORKBENCH',
-            'INFINITE CANVAS',
-            'DESIGN ENGINEERING',
+            'AI PRODUCT LEADERSHIP',
+            'INFINITE CANVAS & SKILL',
             '12,786 ACTIVE USERS',
-            '15-PERSON TEAM LEAD',
-            'SYSTEMS ARCHITECTURE',
+            '¥3M+ ANNUAL SAVINGS',
+            '15-PERSON TEAM OPS',
+            'POLYU MSC · QS #50',
           ].map((word, idx) => (
             <span key={idx} className="flex items-center gap-12">
               <span className={idx % 2 === 0 ? 'stroke-display-strong' : 'text-[#0A0C10]/85'}>

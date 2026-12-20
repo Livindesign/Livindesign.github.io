@@ -17,6 +17,14 @@ export interface ProjectHighlight {
   value: string
 }
 
+export interface BlueprintStep {
+  step: string
+  title: BilingualText
+  brief: BilingualText
+  detail: BilingualText
+  highlight?: boolean
+}
+
 export interface ProjectItem {
   id: string
   year: string
@@ -32,6 +40,8 @@ export interface ProjectItem {
   galleryImages: string[]
   metrics: ProjectHighlight[]
   tags: string[]
+  blueprintTitle?: BilingualText
+  blueprintSteps?: BlueprintStep[]
   externalLink?: string
   featured?: boolean
 }
@@ -67,6 +77,14 @@ export interface EducationItem {
   note?: BilingualText
 }
 
+export interface WalkthroughItem {
+  id: string
+  code: string
+  title: BilingualText
+  format: BilingualText
+  description: BilingualText
+}
+
 /**
  * 加密存储的私密联系与简历包（AES-GCM 密文），仅输入面试官访问码后在客户端实时解密。
  * 未加密前绝不以明文存入公开 JSON 或仓库中。
@@ -100,14 +118,12 @@ export interface ProfileData {
   heroImage: string
   manifesto: BilingualText
   bio: BilingualText
-  // 公开可展示的职业主页（不含手机号、微信号和直链私密简历）
   linkedin: string
   github: string
   publicContactEmailHint?: string
 }
 
 export interface SecurityMeta {
-  // 管理员口令的 SHA-256 哈希（不存明文）
   adminPasswordHash: string
 }
 
@@ -122,6 +138,7 @@ export interface PortfolioData {
   experiences: ExperienceItem[]
   capabilities: CapabilityCard[]
   education: EducationItem[]
+  walkthroughs?: WalkthroughItem[]
 }
 
 export interface GitHubSyncConfig {

@@ -122,6 +122,7 @@ export function App() {
         <SecureFooter
           profile={data.profile}
           education={data.education}
+          walkthroughs={data.walkthroughs}
           privateVault={data.privateVault}
           lang={lang}
           updatedAt={data.updatedAt}

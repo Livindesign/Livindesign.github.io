@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, X } from '@phosphor-icons/react'
 import type { Lang, ProjectItem } from '../types/portfolio'
+import { ArchitectureBlueprint } from './ArchitectureBlueprint'
 
 interface ProjectDrawerProps {
   project: ProjectItem | null
@@ -150,6 +151,15 @@ export function ProjectDrawer({ project, lang, onClose }: ProjectDrawerProps) {
                   </div>
                 ))}
               </div>
+
+              {/* 交互式系统架构蓝图（可点击节点拆解） */}
+              {project.blueprintSteps && project.blueprintSteps.length > 0 && (
+                <ArchitectureBlueprint
+                  title={project.blueprintTitle}
+                  steps={project.blueprintSteps}
+                  lang={lang}
+                />
+              )}
 
               {/* 结构化复盘：痛点 / 架构方法 / 业务结果 */}
               <div className="mt-9 space-y-6">

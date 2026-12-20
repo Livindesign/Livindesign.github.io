@@ -17,6 +17,7 @@ import type {
   Lang,
   PrivateContactPayload,
   ProfileData,
+  WalkthroughItem,
 } from '../types/portfolio'
 import { decryptPrivateVault } from '../utils/security'
 import { MagneticButton } from './MagneticButton'
@@ -24,6 +25,7 @@ import { MagneticButton } from './MagneticButton'
 interface SecureFooterProps {
   profile: ProfileData
   education: EducationItem[]
+  walkthroughs?: WalkthroughItem[]
   privateVault: EncryptedPrivateVault
   lang: Lang
   updatedAt: string
@@ -37,6 +39,7 @@ interface SecureFooterProps {
 export function SecureFooter({
   profile,
   education,
+  walkthroughs = [],
   privateVault,
   lang,
   updatedAt,
@@ -82,6 +85,51 @@ export function SecureFooter({
       className="relative border-t border-[#0A0C10]/10 bg-white pt-20 pb-12 sm:pt-28"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        {/* 面试现场 1:1 可演示素材清单（零机密裸奔 + 高约面转化钩子） */}
+        {walkthroughs.length > 0 && (
+          <div className="mb-20 border-b border-[#0A0C10]/10 pb-16">
+            <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <div className="font-mono text-xs text-[#0047FF]">
+                  {lang === 'zh' ? 'LIVE INTERVIEW WALKTHROUGH' : 'LIVE INTERVIEW WALKTHROUGH'}
+                </div>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A0C10] sm:text-3xl">
+                  {lang === 'zh' ? '面试现场 1:1 可演示素材清单' : 'Available for Live Interview Walkthrough'}
+                </h2>
+              </div>
+              <p className="max-w-[44ch] text-xs leading-relaxed text-[#5A606E]">
+                {lang === 'zh'
+                  ? '因尊重企业合规与保密协议，内部系统界面与完整原型不在公网裸放；面试交流时可现场屏享以下 4 份脱敏实录。'
+                  : 'To respect enterprise confidentiality, internal screens are omitted publicly and shared live during interviews.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {walkthroughs.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex flex-col justify-between rounded-2xl border border-[#0A0C10]/10 bg-[#F8F9FB] p-5 transition-colors hover:border-[#0047FF]/35 hover:bg-white"
+                >
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[11px]">
+                      <span className="font-semibold text-[#0047FF]">{item.code}</span>
+                      <span className="rounded-md bg-white px-2 py-0.5 text-[#5A606E] ring-1 ring-[#0A0C10]/8">
+                        {lang === 'zh' ? item.format.zh : item.format.en}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-[15px] font-semibold leading-snug text-[#0A0C10]">
+                      {lang === 'zh' ? item.title.zh : item.title.en}
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-[#5A606E]">
+                    {lang === 'zh' ? item.description.zh : item.description.en}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* 教育背景条 */}
         <div className="mb-20 grid grid-cols-1 gap-8 border-b border-[#0A0C10]/10 pb-14 lg:grid-cols-12">
           <div className="flex items-center gap-2.5 lg:col-span-4 lg:items-start">

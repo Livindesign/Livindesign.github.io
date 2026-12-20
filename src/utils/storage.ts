@@ -1,7 +1,7 @@
 import { defaultPortfolio } from '../data/defaultPortfolio'
 import type { PortfolioData } from '../types/portfolio'
 
-const LOCAL_STORAGE_KEY = 'yangli_portfolio_data_v2'
+const LOCAL_STORAGE_KEY = 'yangli_portfolio_data_v3'
 
 export function loadLocalDraft(): PortfolioData | null {
   try {
