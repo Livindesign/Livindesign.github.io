@@ -53,16 +53,24 @@ export function SecureFooter({
 
   const handleDecrypt = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!privateVault.enabled || !privateVault.ciphertext) {
+      setVaultError(
+        lang === 'zh'
+          ? '站长尚未在后台写入专属访问码密文，请先通过 LinkedIn 联系，或由站长登录 Studio 后台配置后生效。'
+          : 'Encrypted vault is not populated yet. Please connect via LinkedIn or configure it in Studio.'
+      )
+      return
+    }
     setVaultError('')
     setUnlocking(true)
     try {
-      const data = await decryptPrivateVault(privateVault, passcode)
+      const data = await decryptPrivateVault(privateVault, passcode.trim())
       setDecrypted(data)
     } catch {
       setVaultError(
         lang === 'zh'
-          ? '面试访问码无效或已失效，请向李洋确认最新口令'
-          : 'Invalid passcode. Please verify with Yang Li.'
+          ? '专属访问码不正确或已更新，请向李洋本人核对最新口令。'
+          : 'Invalid passcode. Please verify the latest access code with Yang Li.'
       )
     } finally {
       setUnlocking(false)
@@ -194,7 +202,7 @@ export function SecureFooter({
             >
               <LockSimple size={16} weight="regular" />
               <span>
-                {lang === 'zh' ? '面试码解锁简历与直联' : 'Unlock Resume & Contact'}
+                {lang === 'zh' ? '专属访问码解锁简历与直联' : 'Unlock with Access Code'}
               </span>
             </MagneticButton>
 
@@ -248,9 +256,9 @@ export function SecureFooter({
             className="flex items-center justify-between rounded-xl bg-white px-4 py-4 text-left transition-colors hover:ring-1 hover:ring-[#0047FF]/35"
           >
             <div>
-              <div className="font-mono text-[11px] text-[#0047FF]">Encrypted Vault</div>
+              <div className="font-mono text-[11px] text-[#0047FF]">Access Code Vault</div>
               <div className="mt-0.5 text-sm font-medium text-[#0A0C10]">
-                {lang === 'zh' ? '完整版简历 & 私密直联' : 'Private Resume & Direct Info'}
+                {lang === 'zh' ? '专属访问码 · 简历与直联' : 'Access Code · Resume & Direct'}
               </div>
             </div>
             <ShieldCheck size={17} className="text-[#0047FF]" />
@@ -316,29 +324,7 @@ export function SecureFooter({
                 </button>
               </div>
 
-              {!privateVault.enabled ? (
-                <div className="mt-6 space-y-4 rounded-xl bg-[#F8F9FB] p-5 text-sm leading-relaxed text-[#5A606E]">
-                  <p>
-                    {lang === 'zh'
-                      ? '当前站点处于严格隐私保护模式，未公开直连微信号、手机号或免验证 PDF 简历。'
-                      : 'Strict privacy mode is active. Direct phone, WeChat, and resume downloads are not publicly exposed.'}
-                  </p>
-                  <p>
-                    {lang === 'zh'
-                      ? '欢迎通过 LinkedIn 私信预约沟通，李洋将第一时间定向发送最新中英文简历与脱敏作品演示。'
-                      : 'Please connect via LinkedIn to receive the latest resume and a private interactive portfolio walkthrough.'}
-                  </p>
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-2 rounded-full bg-[#0A0C10] px-5 text-xs font-medium text-white hover:bg-[#0047FF]"
-                  >
-                    <span>{lang === 'zh' ? '前往 LinkedIn 联系' : 'Connect on LinkedIn'}</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              ) : decrypted ? (
+              {decrypted ? (
                 <div className="mt-6 space-y-3">
                   {decrypted.email && (
                     <div className="flex items-center justify-between rounded-xl border border-[#0A0C10]/10 bg-[#F8F9FB] px-4 py-3">
@@ -429,21 +415,25 @@ export function SecureFooter({
                 <form onSubmit={handleDecrypt} className="mt-6 space-y-4">
                   <div>
                     <label className="mb-1.5 block text-xs font-medium text-[#2B313E]">
-                      {lang === 'zh' ? '输入面试邀请访问码' : 'Enter Interview Passcode'}
+                      {lang === 'zh' ? '输入专属访问码' : 'Enter Private Access Code'}
                     </label>
                     <input
                       type="password"
                       autoFocus
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
-                      placeholder={lang === 'zh' ? '请输入李洋提供的访问码' : 'Passcode provided by Yang Li'}
-                      className="w-full rounded-lg border border-[#0A0C10]/16 bg-white px-3.5 py-2.5 text-sm text-[#0A0C10] focus:border-[#0047FF] focus:outline-none focus:ring-2 focus:ring-[#0047FF]/15"
+                      placeholder={lang === 'zh' ? '请输入李洋提供的专属访问码' : 'Access code provided by Yang Li'}
+                      className="w-full rounded-lg border border-[#0A0C10]/16 bg-white px-3.5 py-2.5 font-mono text-sm text-[#0A0C10] focus:border-[#0047FF] focus:outline-none focus:ring-2 focus:ring-[#0047FF]/15"
                     />
-                    {privateVault.hint && (
-                      <p className="mt-1.5 text-[11px] text-[#5A606E]">
-                        {lang === 'zh' ? privateVault.hint.zh : privateVault.hint.en}
-                      </p>
-                    )}
+                    <p className="mt-1.5 text-[11px] text-[#5A606E]">
+                      {privateVault.hint
+                        ? lang === 'zh'
+                          ? privateVault.hint.zh
+                          : privateVault.hint.en
+                        : lang === 'zh'
+                          ? '请向李洋本人索取本次沟通/面试专属访问码'
+                          : 'Request an interview access code directly from Yang Li'}
+                    </p>
                   </div>
 
                   {vaultError && (
