@@ -88,16 +88,14 @@ export function SecureFooter({
         {/* 面试现场 1:1 可演示素材清单（零机密裸奔 + 高约面转化钩子） */}
         {walkthroughs.length > 0 && (
           <div className="mb-20 border-b border-[#0A0C10]/10 pb-16">
-            <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-              <div>
-                <div className="font-mono text-xs text-[#0047FF]">
-                  {lang === 'zh' ? 'LIVE INTERVIEW WALKTHROUGH' : 'LIVE INTERVIEW WALKTHROUGH'}
-                </div>
-                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A0C10] sm:text-3xl">
-                  {lang === 'zh' ? '面试现场 1:1 可演示素材清单' : 'Available for Live Interview Walkthrough'}
-                </h2>
+            <div className="mb-8 max-w-2xl">
+              <div className="font-mono text-xs text-[#0047FF]">
+                {lang === 'zh' ? 'LIVE INTERVIEW WALKTHROUGH' : 'LIVE INTERVIEW WALKTHROUGH'}
               </div>
-              <p className="max-w-[44ch] text-xs leading-relaxed text-[#5A606E]">
+              <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-[#0A0C10] sm:text-3xl">
+                {lang === 'zh' ? '面试现场 1:1 可演示素材清单' : 'Available for Live Interview Walkthrough'}
+              </h2>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#5A606E]">
                 {lang === 'zh'
                   ? '因尊重企业合规与保密协议，内部系统界面与完整原型不在公网裸放；面试交流时可现场屏享以下 4 份脱敏实录。'
                   : 'To respect enterprise confidentiality, internal screens are omitted publicly and shared live during interviews.'}
@@ -143,22 +141,24 @@ export function SecureFooter({
             {education.map((edu) => (
               <div
                 key={edu.id}
-                className="flex flex-col justify-between gap-2 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline"
+                className="flex flex-col justify-between gap-2 py-5 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:gap-6"
               >
-                <div>
-                  <span className="font-display text-base font-semibold text-[#0A0C10]">
-                    {lang === 'zh' ? edu.school.zh : edu.school.en}
-                  </span>
-                  <span className="ml-0 block text-sm text-[#5A606E] sm:ml-3 sm:inline">
-                    {lang === 'zh' ? edu.degree.zh : edu.degree.en}
-                  </span>
-                  {edu.note && (
-                    <span className="mt-1 inline-block rounded-md bg-[#0047FF]/8 px-2 py-0.5 font-mono text-[11px] font-medium text-[#0047FF] sm:ml-2.5 sm:mt-0">
-                      {lang === 'zh' ? edu.note.zh : edu.note.en}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-display text-base font-semibold text-[#0A0C10]">
+                      {lang === 'zh' ? edu.school.zh : edu.school.en}
                     </span>
-                  )}
+                    {edu.note && (
+                      <span className="inline-block rounded-md bg-[#0047FF]/8 px-2 py-0.5 font-mono text-[11px] font-medium text-[#0047FF]">
+                        {lang === 'zh' ? edu.note.zh : edu.note.en}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1.5 text-sm text-[#5A606E]">
+                    {lang === 'zh' ? edu.degree.zh : edu.degree.en}
+                  </div>
                 </div>
-                <span className="font-mono text-xs text-[#5A606E] tabular-nums">
+                <span className="shrink-0 whitespace-nowrap font-mono text-xs text-[#5A606E] tabular-nums sm:pt-1">
                   {edu.period}
                 </span>
               </div>
